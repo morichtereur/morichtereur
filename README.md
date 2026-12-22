@@ -8,6 +8,10 @@ I'm not a software engineer by training. Every project runs, and every figure on
 
 ### Start here
 
+**[finance-lakehouse](https://github.com/morichtereur/finance-lakehouse)**: a finance pipeline on Databricks where bad data can't reach the reports
+dbt on Delta tables with a release gate: remove one of 7,394 invoices and nothing is published. On top, an agent that picks from ten fixed queries and never writes SQL or a figure. It went from 36/43 on the first eval to **57/58, and 14/15 on held-out questions**. The one miss compared the wrong months, and the README says so.
+`Databricks` `Unity Catalog` `dbt` `Asset Bundles` `MLflow` `DuckDB` `evals`
+
 **[finance-close-control-agent](https://github.com/morichtereur/finance-close-control-agent)**: exception handling for month-end close and invoice-to-pay
 A human-in-the-loop agent on AWS Bedrock. Eighteen deterministic checks find the close exceptions, the model classifies them and cites policy, and a review gate it cannot override decides what a person must see. Scored on 60 labelled close cases with two models: **no missed escalation on either**, while risk rating went from 70% (Haiku) to 87% (Sonnet) at three times the cost.
 `Bedrock` `LangChain` `LlamaIndex` `Pydantic` `DuckDB` `Next.js`
